@@ -245,7 +245,7 @@
         const size = document.getElementById('demoSize').value;
         const mode = document.getElementById('demoMode').value;
         document.getElementById('demoWaBtn').href = 'https://wa.me/8809639152662?text=' + encodeURIComponent(`Hello NextZen Tech, I booked a Live Demo (${mode}) for ${company} (${size}). Name: ${name}`);
-        fetch('https://api.web3forms.com/submit', { method: 'POST', headers: {'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify({ access_key: 'f44fc634-69b8-4fd7-803a-76c569d503f3', subject: 'New Live Demo Request - ' + company, Name: name, Company: company, Mobile: document.getElementById('demoPhone').value, Email: document.getElementById('demoEmail').value, Size: size, Mode: mode, Time: document.getElementById('demoTime').value }) }).catch(()=>{});
+        fetch('https://api.web3forms.com/submit', { method: 'POST', headers: {'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify({ access_key: 'f44fc634-69b8-4fd7-803a-76c569d503f3', from_name: 'NextZen Tech Website', subject: 'New Live Demo Request - ' + company, Name: name, Company: company, Mobile: document.getElementById('demoPhone').value, Email: document.getElementById('demoEmail').value, Size: size, Mode: mode, Time: document.getElementById('demoTime').value }) }).catch(()=>{});
         document.getElementById('demoConfirmBox').classList.remove('hidden');
       }
     </script><footer class="bg-[#071A52] text-blue-100 border-t border-white/10">
