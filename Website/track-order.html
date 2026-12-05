@@ -43,7 +43,7 @@
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Order / Invoice ID *</label>
-            <input type="text" id="trackId" required placeholder="e.g. NZ-1042" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:border-sky-500" />
+            <input type="text" id="trackId" required placeholder="e.g. NZT-DEC-1001" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:border-sky-500" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Registered Mobile or Email *</label>
@@ -53,9 +53,9 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
             <span>Demo IDs:</span>
-            <button type="button" onclick="fillDemo('NZ-1042','01711223344')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 font-bold text-slate-700">NZ-1042 (KYC)</button>
-            <button type="button" onclick="fillDemo('NZ-1041','01811223344')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 font-bold text-slate-700">NZ-1041 (Active)</button>
-            <button type="button" onclick="fillDemo('NZ-1040','01911223344')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 font-bold text-slate-700">NZ-1040 (On Hold)</button>
+            <button type="button" onclick="fillDemo('NZT-DEC-1001','01711223344')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 font-bold text-slate-700">NZT-DEC-1001 (KYC)</button>
+            <button type="button" onclick="fillDemo('NZT-DEC-1002','01811223344')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 font-bold text-slate-700">NZT-DEC-1002 (Active)</button>
+            <button type="button" onclick="fillDemo('NZT-DEC-1003','01911223344')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 font-bold text-slate-700">NZT-DEC-1003 (On Hold)</button>
           </div>
           <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#071A52] to-[#0284C7] text-white text-xs font-extrabold shadow hover:opacity-95 transition">
             Check Status →
@@ -69,7 +69,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <span class="text-xs font-bold text-slate-400 uppercase">Order / Invoice ID</span>
-            <h2 id="resOrderId" class="text-xl font-extrabold text-[#071A52]">NZ-1042</h2>
+            <h2 id="resOrderId" class="text-xl font-extrabold text-[#071A52]">NZT-DEC-1001</h2>
           </div>
           <span id="resBadge" class="px-3.5 py-1 rounded-full text-xs font-extrabold"></span>
         </div>
@@ -128,9 +128,9 @@
 
   <script>
     const DEMO_ORDERS = {
-      'NZ-1042': { orderId: 'NZ-1042', date: '01 Dec 2026', contactName: 'Tanvir Hasan', company: 'Apex Solutions BD', mobile: '01711223344', email: 'tanvir@apexbd.com', address: 'Banani, Dhaka', plan: 'Business', cycle: 'Monthly', addonsCost: '৳200', total: '৳1,000', extQty: 1, chQty: 0, stQty: 0, payMethod: 'bKash (Personal)', sender: '01711223344', trx: 'BHG78X92KL', status: 'kyc_review' },
-      'NZ-1041': { orderId: 'NZ-1041', date: '29 Nov 2026', contactName: 'Nusrat Jahan', company: 'Metro Care Ltd', mobile: '01811223344', email: 'nusrat@metrocare.com', address: 'Gulshan-2, Dhaka', plan: 'Enterprise', cycle: 'Yearly (2 Months Free)', addonsCost: '৳0', total: '৳10,000', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Bank Transfer', sender: '01811223344', trx: 'NPSB99281', status: 'active' },
-      'NZ-1040': { orderId: 'NZ-1040', date: '28 Nov 2026', contactName: 'Rafiq Islam', company: 'Delta Mart', mobile: '01911223344', email: 'rafiq@deltamart.com', address: 'Uttara, Dhaka', plan: 'Starter', cycle: 'Monthly', addonsCost: '৳0', total: '৳500', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Nagad (Personal)', sender: '01911223344', trx: 'NGD11200', status: 'on_hold', holdNote: 'Provided TrxID (NGD11200) was not found. Please send the correct TrxID or payment screenshot to WhatsApp (09639152662).' }
+      'NZT-DEC-1001': { orderId: 'NZT-DEC-1001', date: '01 Dec 2026', contactName: 'Tanvir Hasan', company: 'Apex Solutions BD', mobile: '01711223344', email: 'tanvir@apexbd.com', address: 'Banani, Dhaka', plan: 'Business', cycle: 'Monthly', addonsCost: '৳200', total: '৳1,000', extQty: 1, chQty: 0, stQty: 0, payMethod: 'bKash (Personal)', sender: '01711223344', trx: 'BHG78X92KL', status: 'kyc_review' },
+      'NZT-DEC-1002': { orderId: 'NZT-DEC-1002', date: '29 Nov 2026', contactName: 'Nusrat Jahan', company: 'Metro Care Ltd', mobile: '01811223344', email: 'nusrat@metrocare.com', address: 'Gulshan-2, Dhaka', plan: 'Enterprise', cycle: 'Yearly (2 Months Free)', addonsCost: '৳0', total: '৳10,000', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Bank Transfer', sender: '01811223344', trx: 'NPSB99281', status: 'active' },
+      'NZT-DEC-1003': { orderId: 'NZT-DEC-1003', date: '28 Nov 2026', contactName: 'Rafiq Islam', company: 'Delta Mart', mobile: '01911223344', email: 'rafiq@deltamart.com', address: 'Uttara, Dhaka', plan: 'Starter', cycle: 'Monthly', addonsCost: '৳0', total: '৳500', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Nagad (Personal)', sender: '01911223344', trx: 'NGD11200', status: 'on_hold', holdNote: 'Provided TrxID (NGD11200) was not found. Please send the correct TrxID or payment screenshot to WhatsApp (09639152662).' }
     };
 
     let failedAttempts = 0;
