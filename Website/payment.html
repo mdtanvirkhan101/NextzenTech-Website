@@ -242,7 +242,7 @@
         const trx = document.getElementById('recTrx').value.trim();
         document.getElementById('recRefId').textContent = ref;
         document.getElementById('recWaLink').href = 'https://wa.me/8809639152662?text=' + encodeURIComponent(`Hello NextZen Tech, I submitted payment ${ref} (TrxID: ${trx}) for ${document.getElementById('recAccount').value}`);
-        fetch('https://api.web3forms.com/submit', { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({ access_key: 'f44fc634-69b8-4fd7-803a-76c569d503f3', from_name: 'NextZen Tech Website', subject: 'New Payment ' + ref + ' - NextZen Tech', Ref_ID: ref, Account_Or_Company: document.getElementById('recAccount').value, Amount_BDT: document.getElementById('recAmount').value, Sender_Number: document.getElementById('recSender').value, TrxID: trx }) }).catch(()=>{});
+        fetch('/api/send-mail', { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({ to: 'sales@nextzen-tech.com', from_name: 'NextZen Tech Website', subject: 'New Payment ' + ref + ' - NextZen Tech', Ref_ID: ref, Account_Or_Company: document.getElementById('recAccount').value, Amount_BDT: document.getElementById('recAmount').value, Sender_Number: document.getElementById('recSender').value, TrxID: trx }) }).catch(()=>{});
         document.getElementById('recSuccess').classList.remove('hidden');
       }
     </script>

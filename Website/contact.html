@@ -225,7 +225,7 @@
         const fd = new FormData(document.getElementById('contactForm'));
         fd.append('_subject', 'New Support Message - NextZen Tech');
         fd.append('_template', 'table');
-        fd.append('access_key', 'f44fc634-69b8-4fd7-803a-76c569d503f3'); fd.append('from_name', 'NextZen Tech Website'); fd.append('subject', 'New Support Message - NextZen Tech'); fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd }).catch(()=>{});
+        fd.append('to', 'support@nextzen-tech.com'); fd.append('from_name', 'NextZen Tech Website'); fd.append('subject', 'New Support Message - NextZen Tech'); fetch('/api/send-mail', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(Object.fromEntries(fd)) }).catch(()=>{});
         document.getElementById('contactMsg').classList.remove('hidden');
       }
     </script><footer class="bg-[#071A52] text-blue-100 border-t border-white/10">
