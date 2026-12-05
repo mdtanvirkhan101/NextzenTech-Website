@@ -497,7 +497,7 @@
         document.getElementById('confOrderId').textContent = orderId;
         document.getElementById('trackOrderLink').href = 'track-order.html?id=' + encodeURIComponent(orderId);
         document.getElementById('waConfirmLink').href = 'https://wa.me/8809639152662?text=' + encodeURIComponent('Hello NextZen Tech, I placed Order ' + orderId + ' with TrxID: ' + trx);
-        const fd = new FormData(document.getElementById('orderForm')); fd.append('_subject', 'New Order ' + orderId + ' - NextZen Tech'); fd.append('_template', 'table'); fd.append('Order_ID', orderId); fd.append('Plan', lastOrderData.plan); fd.append('Total', lastOrderData.total); fetch('https://formsubmit.co/ajax/sales@nextzen-tech.com', { method: 'POST', body: fd }).catch(()=>{});
+        const fd = new FormData(document.getElementById('orderForm')); fd.append('_subject', 'New Order ' + orderId + ' - NextZen Tech'); fd.append('_template', 'table'); fd.append('Order_ID', orderId); fd.append('Plan', lastOrderData.plan); fd.append('Total', lastOrderData.total); fd.append('access_key', 'f44fc634-69b8-4fd7-803a-76c569d503f3'); fd.append('subject', 'New Order ' + orderId + ' - NextZen Tech'); fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd }).catch(()=>{});
         document.getElementById('fullOrderMsg').classList.remove('hidden');
       }
 
