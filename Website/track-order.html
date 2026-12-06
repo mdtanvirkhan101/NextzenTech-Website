@@ -33,8 +33,8 @@
         <a href="order.html" class="hover:text-sky-600">Order Now</a>
         <a href="track-order.html" class="text-sky-600">Track Order</a>
       </nav>
-      <a href="tel:09639152662" class="px-4 py-2 rounded-full bg-[#071A52] text-white text-xs font-bold">📞
-        09639152662</a>
+      <a href="tel:09644217200" class="px-4 py-2 rounded-full bg-[#071A52] text-white text-xs font-bold">📞
+        09644217200</a>
     </div>
   </header>
 
@@ -146,9 +146,9 @@
             class="px-5 py-2.5 rounded-full bg-[#071A52] text-white text-xs font-extrabold hover:opacity-90 transition">📄
             View / Print A4 Invoice</button>
           <div class="flex flex-wrap gap-2 text-xs">
-            <a href="tel:09639152662" class="px-4 py-2 rounded-full bg-slate-100 font-bold text-slate-800">📞
-              09639152662</a>
-            <a id="resWaLink" href="https://wa.me/8809639152662" target="_blank"
+            <a href="tel:09644217200" class="px-4 py-2 rounded-full bg-slate-100 font-bold text-slate-800">📞
+              09644217200</a>
+            <a id="resWaLink" href="https://wa.me/8801713252626" target="_blank"
               class="px-4 py-2 rounded-full bg-emerald-600 text-white font-bold">💬 WhatsApp Support</a>
           </div>
         </div>
@@ -165,7 +165,7 @@
     const DEMO_ORDERS = {
       'NZT-DEC-1001': { orderId: 'NZT-DEC-1001', date: '01 Dec 2026', contactName: 'Tanvir Hasan', company: 'Apex Solutions BD', mobile: '01711223344', email: 'tanvir@apexbd.com', address: 'Banani, Dhaka', plan: 'Business', cycle: 'Monthly', addonsCost: '৳200', total: '৳1,000', extQty: 1, chQty: 0, stQty: 0, payMethod: 'bKash (Personal)', sender: '01711223344', trx: 'BHG78X92KL', status: 'kyc_review' },
       'NZT-DEC-1002': { orderId: 'NZT-DEC-1002', date: '29 Nov 2026', contactName: 'Nusrat Jahan', company: 'Metro Care Ltd', mobile: '01811223344', email: 'nusrat@metrocare.com', address: 'Gulshan-2, Dhaka', plan: 'Enterprise', cycle: 'Yearly (2 Months Free)', addonsCost: '৳0', total: '৳10,000', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Bank Transfer', sender: '01811223344', trx: 'NPSB99281', status: 'active' },
-      'NZT-DEC-1003': { orderId: 'NZT-DEC-1003', date: '28 Nov 2026', contactName: 'Rafiq Islam', company: 'Delta Mart', mobile: '01911223344', email: 'rafiq@deltamart.com', address: 'Uttara, Dhaka', plan: 'Starter', cycle: 'Monthly', addonsCost: '৳0', total: '৳500', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Nagad (Personal)', sender: '01911223344', trx: 'NGD11200', status: 'on_hold', holdNote: 'Provided TrxID (NGD11200) was not found. Please send the correct TrxID or payment screenshot to WhatsApp (09639152662).' }
+      'NZT-DEC-1003': { orderId: 'NZT-DEC-1003', date: '28 Nov 2026', contactName: 'Rafiq Islam', company: 'Delta Mart', mobile: '01911223344', email: 'rafiq@deltamart.com', address: 'Uttara, Dhaka', plan: 'Starter', cycle: 'Monthly', addonsCost: '৳0', total: '৳500', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Nagad (Personal)', sender: '01911223344', trx: 'NGD11200', status: 'on_hold', holdNote: 'Provided TrxID (NGD11200) was not found. Please send the correct TrxID or payment screenshot to WhatsApp (09644217200).' }
     };
 
     let failedAttempts = 0;
@@ -225,7 +225,7 @@
       document.getElementById('resMobile').textContent = maskPhone(o.mobile);
       document.getElementById('resEmail').textContent = maskEmail(o.email);
       document.getElementById('resTrx').textContent = o.trx || 'N/A';
-      document.getElementById('resWaLink').href = 'https://wa.me/8809639152662?text=' + encodeURIComponent(`Hello NextZen Tech, checking status for Order ${o.orderId} (TrxID: ${o.trx})`);
+      document.getElementById('resWaLink').href = 'https://wa.me/8801713252626?text=' + encodeURIComponent(`Hello NextZen Tech, checking status for Order ${o.orderId} (TrxID: ${o.trx})`);
 
       const badge = document.getElementById('resBadge');
       const holdAlert = document.getElementById('resHoldAlert');
@@ -270,16 +270,16 @@
 <style>@page{size:A4;margin:10mm}*{box-sizing:border-box}body{font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;color:#0f172a;margin:0;padding:24px;background:#f1f5f9}.sheet{position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;max-width:210mm;margin:0 auto;background:#fff;padding:20px 28px;border-radius:12px}.top{display:flex;justify-content:space-between;border-bottom:2px solid #e2e8f0;padding-bottom:20px}.brand h1{margin:0;font-size:22px;color:#071A52}.brand p,.inv-meta p{margin:4px 0 0;font-size:12px;color:#475569}.inv-meta{text-align:right}.inv-meta h2{margin:0;font-size:20px;color:#0284c7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0;font-size:12.5px}.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;line-height:1.6}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#071A52;color:#fff;text-align:left;padding:10px 12px}td{padding:11px 12px;border-bottom:1px solid #e2e8f0}.right{text-align:right}.totals{margin-top:16px;margin-left:auto;width:260px;font-size:13px}.totals div{display:flex;justify-content:space-between;padding:6px 0}.grand{border-top:2px solid #071A52;font-weight:800;font-size:16px;color:#071A52}.actions{text-align:center;margin-bottom:16px}.btn{background:#071A52;color:#fff;border:none;padding:10px 22px;border-radius:999px;font-weight:700;cursor:pointer}@media print{body{background:#fff;padding:0}.sheet{position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:0}.no-print{display:none!important}}</style>  <link rel="icon" type="image/png" href="assets/logo.png" />
 </head>
 <body><div class="actions no-print"><button class="btn" onclick="window.print()">🖨️ Print / Save as A4 PDF</button></div>
-<div class="sheet"><img src="assets/logo.png" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;opacity:0.07;pointer-events:none;z-index:0;" /><div class="top"><div class="brand"><h1>NextZen Tech</h1><p>nextzen-tech.com | Hotline: 09639152662 | support@nextzen-tech.com</p></div><div class="inv-meta"><h2>ORDER INVOICE</h2><p><strong>Order ID:</strong> ${d.orderId}<br><strong>Date:</strong> ${d.date}</p></div></div>
+<div class="sheet"><img src="assets/logo.png" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;opacity:0.07;pointer-events:none;z-index:0;" /><div class="top"><div class="brand"><h1>NextZen Tech</h1><p>nextzen-tech.com | Hotline: 09644217200 | support@nextzen-tech.com</p></div><div class="inv-meta"><h2>ORDER INVOICE</h2><p><strong>Order ID:</strong> ${d.orderId}<br><strong>Date:</strong> ${d.date}</p></div></div>
 <div class="grid"><div class="box"><strong>Billed To:</strong><br>${d.company || d.contactName}<br>Mobile: ${maskPhone(d.mobile)}<br>Email: ${maskEmail(d.email)}</div><div class="box"><strong>Payment Reference:</strong><br>Method: ${d.payMethod}<br>TrxID: ${d.trx}<br>Cycle: ${d.cycle}</div></div>
 <table><thead><tr><th>Description</th><th>Details</th><th class="right">Amount</th></tr></thead><tbody><tr><td><strong>Cloud PBX — ${d.plan} Plan</strong></td><td>${d.cycle}</td><td class="right">${d.total}</td></tr><tr><td>Outbound Call Rate</td><td>BTRC-Approved IPTSP</td><td class="right">0.45 Tk/min</td></tr></tbody></table>
 <div class="totals"><div><span>Subtotal:</span><span>${d.total}</span></div><div class="grand"><span>Total Payable:</span><span>${d.total}</span></div></div></div>
   <!-- Floating WhatsApp, Call & Scroll-to-Top -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-2.5">
-    <a href="https://wa.me/8809639152662" target="_blank" rel="noopener" aria-label="WhatsApp Support" class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl flex items-center justify-center transition">
+    <a href="https://wa.me/8801713252626" target="_blank" rel="noopener" aria-label="WhatsApp Support" class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl flex items-center justify-center transition">
       <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2 6.49 2 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33A9.97 9.97 0 0 0 12.03 22C17.55 22 22 17.51 22 11.98 22 6.49 17.55 2 12.03 2zm5.82 14.18c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
     </a>
-    <a href="tel:09639152662" aria-label="Call Hotline" class="w-12 h-12 rounded-full bg-[#0284C7] hover:bg-sky-500 text-white shadow-xl flex items-center justify-center transition">
+    <a href="tel:09644217200" aria-label="Call Hotline" class="w-12 h-12 rounded-full bg-[#0284C7] hover:bg-sky-500 text-white shadow-xl flex items-center justify-center transition">
       <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
     </a>
   </div>
@@ -292,14 +292,14 @@
   </script>
   <!-- Floating WhatsApp, Call & Scroll-to-Top -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-2.5">
-    <a href="https://wa.me/8809639152662" target="_blank" rel="noopener" aria-label="WhatsApp Support"
+    <a href="https://wa.me/8801713252626" target="_blank" rel="noopener" aria-label="WhatsApp Support"
       class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl flex items-center justify-center transition">
       <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
         <path
           d="M12.03 2C6.5 2 2 6.49 2 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33A9.97 9.97 0 0 0 12.03 22C17.55 22 22 17.51 22 11.98 22 6.49 17.55 2 12.03 2zm5.82 14.18c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
       </svg>
     </a>
-    <a href="tel:09639152662" aria-label="Call Hotline"
+    <a href="tel:09644217200" aria-label="Call Hotline"
       class="w-12 h-12 rounded-full bg-[#0284C7] hover:bg-sky-500 text-white shadow-xl flex items-center justify-center transition">
       <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
         <path

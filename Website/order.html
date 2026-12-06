@@ -34,9 +34,9 @@
           </span>
         </div>
         <div class="flex items-center gap-4 shrink-0">
-          <a href="tel:09639152662"
+          <a href="tel:09644217200"
             class="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-bold transition">📞 Hotline:
-            09639152662</a>
+            09644217200</a>
           <span class="hidden md:inline text-slate-700">|</span>
           <a href="mailto:support@nextzen-tech.com"
             class="hidden md:inline text-slate-300 hover:text-white transition">✉️ support@nextzen-tech.com</a>
@@ -114,7 +114,7 @@
         Order</span>
       <h1 class="text-3xl sm:text-5xl font-extrabold">Order Your Cloud PBX Plan</h1>
       <p class="text-blue-100 text-sm sm:text-base">Complete your order below. Need help? Call <strong
-          class="text-amber-300">09639152662</strong>.</p>
+          class="text-amber-300">09644217200</strong>.</p>
     </div>
   </header>
 
@@ -375,10 +375,10 @@
                 <a id="trackOrderLink" href="track-order.html"
                   class="px-4 py-2 rounded-full bg-sky-600 text-white font-bold hover:opacity-90 transition">🔍 Track
                   Order Status</a>
-                <a href="tel:09639152662"
+                <a href="tel:09644217200"
                   class="px-3.5 py-2 rounded-full bg-white border border-emerald-200 font-bold text-emerald-800">📞 Call
-                  09639152662</a>
-                <a id="waConfirmLink" href="https://wa.me/8809639152662" target="_blank"
+                  09644217200</a>
+                <a id="waConfirmLink" href="https://wa.me/8801713252626" target="_blank"
                   class="px-3.5 py-2 rounded-full bg-emerald-600 text-white font-bold">💬 WhatsApp Support</a>
               </div>
             </div>
@@ -405,7 +405,7 @@
             </div>
             <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-blue-200 space-y-1">
               <div>✓ 99.9% Uptime SLA &amp; &lt;2h Support</div>
-              <div>✓ Hotline: <a href="tel:09639152662" class="text-amber-300 font-bold">09639152662</a></div>
+              <div>✓ Hotline: <a href="tel:09644217200" class="text-amber-300 font-bold">09644217200</a></div>
             </div>
           </div>
 
@@ -463,7 +463,7 @@
                 <button type="button" onclick="openTrackedInvoice()"
                   class="flex-1 py-2 rounded-full bg-white text-[#071A52] text-[11px] font-extrabold hover:bg-blue-50 transition">📄
                   A4 Invoice</button>
-                <a id="resWaLink" href="https://wa.me/8809639152662" target="_blank"
+                <a id="resWaLink" href="https://wa.me/8801713252626" target="_blank"
                   class="px-3.5 py-2 rounded-full bg-emerald-500 text-white text-[11px] font-bold">💬 Support</a>
               </div>
             </div>
@@ -474,7 +474,7 @@
           const DEMO_ORDERS = {
             'NZT-DEC-1001': { orderId: 'NZT-DEC-1001', date: '01 Dec 2026', contactName: 'Tanvir Hasan', company: 'Apex Solutions BD', mobile: '01711223344', email: 'tanvir@apexbd.com', address: 'Banani, Dhaka', plan: 'Business', cycle: 'Monthly', addonsCost: '৳200', total: '৳1,000', extQty: 1, chQty: 0, stQty: 0, payMethod: 'bKash (Personal)', sender: '01711223344', trx: 'BHG78X92KL', status: 'kyc_review' },
             'NZT-DEC-1002': { orderId: 'NZT-DEC-1002', date: '29 Nov 2026', contactName: 'Nusrat Jahan', company: 'Metro Care Ltd', mobile: '01811223344', email: 'nusrat@metrocare.com', address: 'Gulshan-2, Dhaka', plan: 'Enterprise', cycle: 'Yearly (2 Months Free)', addonsCost: '৳0', total: '৳10,000', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Bank Transfer', sender: '01811223344', trx: 'NPSB99281', status: 'active' },
-            'NZT-DEC-1003': { orderId: 'NZT-DEC-1003', date: '28 Nov 2026', contactName: 'Rafiq Islam', company: 'Delta Mart', mobile: '01911223344', email: 'rafiq@deltamart.com', address: 'Uttara, Dhaka', plan: 'Starter', cycle: 'Monthly', addonsCost: '৳0', total: '৳500', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Nagad (Personal)', sender: '01911223344', trx: 'NGD11200', status: 'on_hold', holdNote: 'Provided TrxID (NGD11200) was not found. Please send the correct TrxID or payment screenshot to WhatsApp (09639152662).' }
+            'NZT-DEC-1003': { orderId: 'NZT-DEC-1003', date: '28 Nov 2026', contactName: 'Rafiq Islam', company: 'Delta Mart', mobile: '01911223344', email: 'rafiq@deltamart.com', address: 'Uttara, Dhaka', plan: 'Starter', cycle: 'Monthly', addonsCost: '৳0', total: '৳500', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Nagad (Personal)', sender: '01911223344', trx: 'NGD11200', status: 'on_hold', holdNote: 'Provided TrxID (NGD11200) was not found. Please send the correct TrxID or payment screenshot to WhatsApp (09644217200).' }
           };
           let failedAttempts = 0, lockedUntil = 0, currentOrder = null;
           function maskPhone(p) { return p && p.length >= 7 ? p.slice(0, 3) + '****' + p.slice(-4) : '****'; }
@@ -498,7 +498,7 @@
             document.getElementById('resTotal').textContent = order.total;
             document.getElementById('resMobile').textContent = maskPhone(order.mobile);
             document.getElementById('resTrx').textContent = order.trx || 'N/A';
-            document.getElementById('resWaLink').href = 'https://wa.me/8809639152662?text=' + encodeURIComponent(`Hello NextZen Tech, checking status for Order ${order.orderId} (TrxID: ${order.trx})`);
+            document.getElementById('resWaLink').href = 'https://wa.me/8801713252626?text=' + encodeURIComponent(`Hello NextZen Tech, checking status for Order ${order.orderId} (TrxID: ${order.trx})`);
             const badge = document.getElementById('resBadge'), holdAlert = document.getElementById('resHoldAlert');
             holdAlert.classList.add('hidden');
             if (order.status === 'pending_payment') { badge.textContent = 'Pending Payment'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950'; }
@@ -617,7 +617,7 @@
 
         document.getElementById('confOrderId').textContent = orderId;
         document.getElementById('trackOrderLink').href = 'track-order.html?id=' + encodeURIComponent(orderId);
-        document.getElementById('waConfirmLink').href = 'https://wa.me/8809639152662?text=' + encodeURIComponent('Hello NextZen Tech, I placed Order ' + orderId + ' with TrxID: ' + trx);
+        document.getElementById('waConfirmLink').href = 'https://wa.me/8801713252626?text=' + encodeURIComponent('Hello NextZen Tech, I placed Order ' + orderId + ' with TrxID: ' + trx);
         fetch('/api/send-mail', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ to: 'sales@nextzen-tech.com', from_name: 'NextZen Tech Website', subject: 'New Order ' + orderId + ' - NextZen Tech', Order_ID: orderId, Plan: lastOrderData.plan, Billing_Cycle: lastOrderData.cycle, Total: lastOrderData.total, Customer_Name: lastOrderData.contactName, Company: lastOrderData.company, Mobile: lastOrderData.mobile, Email: lastOrderData.email, Payment_Method: lastOrderData.payMethod, Sender_Number: lastOrderData.sender, TrxID: lastOrderData.trx }) }).catch(() => { });
         document.getElementById('fullOrderMsg').classList.remove('hidden');
       }
@@ -675,7 +675,7 @@
     <div class="top">
       <div class="brand">
         <h1>NextZen Tech</h1>
-        <p>Cloud PBX &amp; BTRC-Approved IPTSP Solutions<br>Website: nextzen-tech.com | Hotline: 09639152662<br>Email: support@nextzen-tech.com</p>
+        <p>Cloud PBX &amp; BTRC-Approved IPTSP Solutions<br>Website: nextzen-tech.com | Hotline: 09644217200<br>Email: support@nextzen-tech.com</p>
       </div>
       <div class="inv-meta">
         <h2>ORDER INVOICE</h2>
@@ -737,7 +737,7 @@
 
     <div class="note">
       <strong>Verification &amp; Onboarding Note:</strong><br>
-      Your payment details have been submitted successfully. Our billing team will verify your TrxID within 15–30 minutes (max &lt;2 hours) and send your Cloud PBX login credentials via email/SMS. জরুরি প্রয়োজনে কল করুন: <strong>09639152662</strong>।
+      Your payment details have been submitted successfully. Our billing team will verify your TrxID within 15–30 minutes (max &lt;2 hours) and send your Cloud PBX login credentials via email/SMS. জরুরি প্রয়োজনে কল করুন: <strong>09644217200</strong>।
     </div>
   </div>
   </body>
@@ -813,7 +813,7 @@
                   d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
               </svg>
             </a>
-            <a href="https://wa.me/8809639152662" target="_blank" rel="noopener" aria-label="WhatsApp"
+            <a href="https://wa.me/8801713252626" target="_blank" rel="noopener" aria-label="WhatsApp"
               class="w-9 h-9 rounded-full bg-white/10 hover:bg-emerald-500 text-white flex items-center justify-center transition">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path
@@ -854,7 +854,7 @@
             <ul class="space-y-2.5 text-xs text-blue-200">
               <li><a href="faq.html" class="hover:text-cyan-300">IP PBX FAQ</a></li>
               <li><a href="free-trial.html" class="hover:text-cyan-300">10-Day Free Trial</a></li>
-              <li><a href="tel:09639152662" class="text-amber-400 font-bold">📞 09639152662</a></li>
+              <li><a href="tel:09644217200" class="text-amber-400 font-bold">📞 09644217200</a></li>
             </ul>
           </div>
         </div>
@@ -888,14 +888,14 @@
   </script>
   <!-- Floating WhatsApp, Call & Scroll-to-Top -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-2.5">
-    <a href="https://wa.me/8809639152662" target="_blank" rel="noopener" aria-label="WhatsApp Support"
+    <a href="https://wa.me/8801713252626" target="_blank" rel="noopener" aria-label="WhatsApp Support"
       class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl flex items-center justify-center transition">
       <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
         <path
           d="M12.03 2C6.5 2 2 6.49 2 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33A9.97 9.97 0 0 0 12.03 22C17.55 22 22 17.51 22 11.98 22 6.49 17.55 2 12.03 2zm5.82 14.18c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
       </svg>
     </a>
-    <a href="tel:09639152662" aria-label="Call Hotline"
+    <a href="tel:09644217200" aria-label="Call Hotline"
       class="w-12 h-12 rounded-full bg-[#0284C7] hover:bg-sky-500 text-white shadow-xl flex items-center justify-center transition">
       <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
         <path

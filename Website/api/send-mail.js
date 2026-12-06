@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+﻿const nodemailer = require('nodemailer');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
             ${rows}
           </table>
           <div style="margin-top:20px;padding:12px 16px;background:#F0F7FF;border-radius:10px;font-size:12px;color:#475569;">
-            Submitted via <strong>nextzen-tech.com</strong> • Hotline: <strong>09639152662</strong>
+            Submitted via <strong>nextzen-tech.com</strong> • Hotline: <strong>09644217200</strong>
           </div>
         </div>
       </div>
