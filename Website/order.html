@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
@@ -269,17 +269,17 @@
           <div class="bg-white rounded-3xl border border-blue-100 p-6 sm:p-8 shadow-sm space-y-4">
             <h2 class="text-xl font-extrabold text-slate-900">2. Business &amp; BTRC KYC Details</h2>
             <div class="grid sm:grid-cols-2 gap-4">
-              <input type="text" required placeholder="Contact Person Name *"
+              <input type="text" required id="kycName" placeholder="Contact Person Name *"
                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
-              <input type="tel" required placeholder="Mobile / WhatsApp (017XXXXXXXX) *"
+              <input type="tel" required id="kycMobile" placeholder="Mobile / WhatsApp (017XXXXXXXX) *"
                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
-              <input type="email" required placeholder="Business Email *"
+              <input type="email" required id="kycEmail" placeholder="Business Email *"
                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
-              <input type="text" required placeholder="Company / Business Name *"
+              <input type="text" required id="kycCompany" placeholder="Company / Business Name *"
                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
-              <input type="text" placeholder="Company Address (Dhaka, Bangladesh)"
+              <input type="text" id="kycAddress" placeholder="Company Address (Dhaka, Bangladesh)"
                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
-              <input type="text" placeholder="Trade License / NID Number (for BTRC KYC)"
+              <input type="text" id="kycDocNum" placeholder="Trade License / NID Number (for BTRC KYC)"
                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
             </div>
             <div>
@@ -588,20 +588,40 @@
         localStorage.setItem('nextzen_last_seq', String(seq));
         localStorage.setItem('nextzen_used_ids', JSON.stringify(usedIds));
         const kycInputs = document.querySelectorAll('#orderForm input[type="text"], #orderForm input[type="tel"], #orderForm input[type="email"]');
+        const ipOpt = document.querySelector('input[name="ipOpt"]:checked')?.value || 'avail';
+        let ipType = 'Available Number', ipVal1 = '', ipVal2 = '', ipVal3 = '';
+        if (ipOpt === 'avail') {
+          ipType = 'Available Number';
+          ipVal1 = (document.querySelector('#ipAvailBox select')?.value || '09639-152665').replace(/\s*\(Available\)/i, '');
+        } else if (ipOpt === 'custom') {
+          ipType = 'Request Custom Number';
+          ipVal1 = document.querySelector('#ipCustomBox input')?.value.trim() || 'Requested';
+        } else if (ipOpt === 'existing') {
+          ipType = 'Use Existing Number';
+          const ex = document.querySelectorAll('#ipExistingBox input');
+          ipVal1 = ex[0]?.value.trim() || 'N/A';
+          ipVal2 = ex[1]?.value.trim() || 'N/A';
+          ipVal3 = ex[2]?.value.trim() || 'N/A';
+        }
+        const ipNumberInfo = ipOpt === 'existing' ? `${ipType} — ${ipVal1} / ${ipVal2}` : `${ipType} — ${ipVal1}`;
         const payMethodEl = document.querySelector('input[name="payMethod"]:checked');
         const payMethodMap = { bkash: 'bKash (Personal)', nagad: 'Nagad (Personal)', bank: 'Bank Transfer' };
+
 
         lastOrderData = {
           orderId,
           date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-          contactName: kycInputs[0] ? kycInputs[0].value.trim() : 'Valued Customer',
-          mobile: kycInputs[1] ? kycInputs[1].value.trim() : '',
-          email: kycInputs[2] ? kycInputs[2].value.trim() : '',
-          company: kycInputs[3] ? kycInputs[3].value.trim() : '',
-          address: kycInputs[4] ? kycInputs[4].value.trim() : 'Dhaka, Bangladesh',
+          contactName: (document.getElementById('kycName')?.value || '').trim() || 'Valued Customer',
+          mobile: (document.getElementById('kycMobile')?.value || '').trim(),
+          email: (document.getElementById('kycEmail')?.value || '').trim(),
+          company: (document.getElementById('kycCompany')?.value || '').trim(),
+          address: (document.getElementById('kycAddress')?.value || '').trim() || 'Dhaka, Bangladesh',
+          docNum: (document.getElementById('kycDocNum')?.value || '').trim() || 'N/A',
+          ipNumberInfo, ipOpt, ipType, ipVal1, ipVal2, ipVal3,
           plan: document.getElementById('sumPlan').textContent,
           cycle: document.getElementById('sumCycle').textContent,
           addonsCost: document.getElementById('sumAddons').textContent,
+          basePrice: (() => { const tot = Number((document.getElementById('sumTotal').textContent || '0').replace(/[^0-9]/g, '')); const add = Number((document.getElementById('sumAddons').textContent || '0').replace(/[^0-9]/g, '')); return tot > 0 ? '৳' + Math.max(0, tot - add).toLocaleString() : 'Custom Quote'; })(),
           total: document.getElementById('sumTotal').textContent,
           extQty: addons.ext,
           chQty: addons.ch,
@@ -671,10 +691,10 @@
   <div class="actions no-print">
     <button class="btn" onclick="window.print()">🖨️ Print / Save as A4 PDF</button>
   </div>
-  <div class="sheet"><img src="assets/logo.png" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;opacity:0.07;pointer-events:none;z-index:0;" />
+  <div class="sheet"><img src="assets/logo.png" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:440px;opacity:0.14;pointer-events:none;z-index:0;" />
     <div class="top">
       <div class="brand">
-        <h1>NextZen Tech</h1>
+        <div style="display:flex;align-items:center;gap:10px;"><img src="assets/logo.png" alt="NextZen Tech" style="width:36px;height:36px;object-fit:contain;" /><h1 style="margin:0;">NextZen Tech</h1></div>
         <p>Cloud PBX &amp; BTRC-Approved IPTSP Solutions<br>Website: nextzen-tech.com | Hotline: 09644217200<br>Email: support@nextzen-tech.com</p>
       </div>
       <div class="inv-meta">
@@ -687,11 +707,11 @@
     <div class="grid">
       <div class="box">
         <h3>Billed To</h3>
-        <strong>${d.company || d.contactName}</strong><br>
-        Attn: ${d.contactName}<br>
-        Mobile: ${d.mobile}<br>
-        Email: ${d.email}<br>
-        ${d.address}
+        Company Name: <strong>${d.company || d.contactName}</strong><br>
+        Customer Name: ${d.contactName}<br>
+        Customer Mobile: ${d.mobile}<br>
+        Customer Email: ${d.email}<br>
+        Customer Address: ${d.address}
       </div>
       <div class="box">
         <h3>Payment Reference</h3>
@@ -702,6 +722,13 @@
       </div>
     </div>
 
+    <div style="margin-bottom:12px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b;margin-bottom:4px;">Selected IP Number Option</div>
+      ${d.ipOpt === 'existing'
+        ? `<table style="margin-top:0;border:1px solid #bfdbfe;background:#F0F7FF;"><tbody><tr><td style="font-weight:700;color:#071A52;">${d.ipType}</td><td>${d.ipVal1}</td><td>${d.ipVal2}</td><td>${d.ipVal3}</td></tr></tbody></table>`
+        : `<table style="margin-top:0;border:1px solid #bfdbfe;background:#F0F7FF;"><tbody><tr><td style="font-weight:700;color:#071A52;width:50%;">${d.ipType || 'Available Number'}</td><td style="font-weight:700;">${d.ipVal1 || d.ipNumberInfo || '09639-152665'}</td></tr></tbody></table>`
+      }
+    </div>
     <table>
       <thead>
         <tr>
@@ -718,7 +745,7 @@
         </tr>
         <tr>
           <td>Add-ons</td>
-          <td>Extra Ext: ${d.extQty}, SIP Channels: ${d.chQty}, Storage: ${d.stQty * 5} GB</td>
+          <td>Extra Ext: ${d.extQty}<br>SIP Channels: ${d.chQty}<br>Storage: ${d.stQty * 5} GB</td>
           <td class="right">${d.addonsCost}</td>
         </tr>
         <tr>
@@ -732,14 +759,14 @@
     <div class="totals">
       <div><span>Subtotal:</span><span>${d.total}</span></div>
       <div><span>VAT / Tax:</span><span>Included</span></div>
-      <div class="grand"><span>Total Payable:</span><span>${d.total}</span></div>
+      <div class="grand" style="background:#071A52;color:#fff;padding:10px 14px;border-radius:8px;margin-top:8px;"><span>Total Payable:</span><span>${d.total}</span></div>
     </div>
 
     <div class="note">
       <strong>Verification &amp; Onboarding Note:</strong><br>
-      Your payment details have been submitted successfully. Our billing team will verify your TrxID within 15–30 minutes (max &lt;2 hours) and send your Cloud PBX login credentials via email/SMS. জরুরি প্রয়োজনে কল করুন: <strong>09644217200</strong>।
+      Your payment details have been submitted successfully. Our billing team will verify your TrxID within 15–30 minutes (max &lt;2 hours) and send your Cloud PBX login credentials via email/SMS. For urgent assistance, call Hotline: <strong>09644217200</strong> or WhatsApp: <strong>01713252626</strong>.
     </div>
-  </div>
+  <p style="margin-top:16px;text-align:center;font-size:11px;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;">This is a computer-generated invoice by NextZen Tech. No physical signature required.</p></div>
   </body>
 </html>`);
         win.document.close();

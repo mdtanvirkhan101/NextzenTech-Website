@@ -1,4 +1,4 @@
-﻿const nodemailer = require('nodemailer');
+const nodemailer = require('nodemailer');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -30,9 +30,9 @@ module.exports = async function handler(req, res) {
     const html = `
     <div style="background:#F0F7FF;padding:28px 16px;font-family:'Segoe UI',Arial,sans-serif;">
       <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #dbeafe;box-shadow:0 8px 24px rgba(7,26,82,0.08);">
-        <div style="background:linear-gradient(135deg,#071A52,#0284C7);padding:24px 28px;color:#ffffff;">
-          <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#7dd3fc;">NextZen Tech • Cloud PBX &amp; IPTSP</div>
-          <h1 style="margin:6px 0 0;font-size:20px;font-weight:800;">${subject || 'New Website Submission'}</h1>
+        <div style="background-color:#071A52;background:linear-gradient(135deg,#071A52,#0284C7);padding:24px 28px;color:#ffffff !important;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#7dd3fc !important;">NextZen Tech • Cloud PBX &amp; IPTSP</div>
+          <h1 style="margin:6px 0 0;font-size:20px;font-weight:800;color:#ffffff !important;">${subject || 'New Website Submission'}</h1>
         </div>
         <div style="padding:24px 28px;">
           <table style="width:100%;border-collapse:collapse;font-size:13px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
