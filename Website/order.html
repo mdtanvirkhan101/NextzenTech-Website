@@ -508,9 +508,10 @@
             document.getElementById('resWaLink').href = 'https://wa.me/8801713252626?text=' + encodeURIComponent(`Hello NextZen Tech, checking status for Order ${order.orderId} (TrxID: ${order.trx})`);
             const badge = document.getElementById('resBadge'), holdAlert = document.getElementById('resHoldAlert');
             holdAlert.classList.add('hidden');
-            if (order.status === 'pending_payment') { badge.textContent = 'Pending Payment'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950'; }
-            else if (order.status === 'kyc_review') { badge.textContent = 'KYC Review'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-slate-950'; }
-            else if (order.status === 'active') { badge.textContent = 'Approved / Active'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400 text-slate-950'; }
+            const st = String(order.status || '').toLowerCase();
+            if (st.includes('pending')) { badge.textContent = 'Pending Payment'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950'; }
+            else if (st.includes('kyc') || st.includes('verified')) { badge.textContent = 'KYC Review'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-slate-950'; }
+            else if (st.includes('active') || st.includes('approved')) { badge.textContent = 'Approved / Active'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400 text-slate-950'; }
             else { badge.textContent = 'On Hold'; badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-400 text-slate-950'; document.getElementById('resHoldMsg').textContent = order.holdNote || 'Please contact support.'; holdAlert.classList.remove('hidden'); }
             resEl.classList.remove('hidden');
           }

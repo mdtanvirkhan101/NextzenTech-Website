@@ -1,45 +1,123 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NextZen Tech PBX Login &amp; Order Status Tracker | Cloud PBX Bangladesh</title>
-  <meta name="description" content="Track your NextZen Tech PBX order, invoice status, and Cloud PBX Bangladesh activation in real time." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="NextZen Tech — BTRC-approved Cloud PBX, 09639 IPTSP, 5-Layer IVR, and 0.45 TK/min business telephony in Bangladesh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-    }
-  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
 </head>
 
-<body class="bg-[#F8FBFF] text-slate-900 min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-blue-100">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-lg text-[#071A52]">
-        <span
-          class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#071A52] to-[#0284C7] text-white flex items-center justify-center text-sm">NZ</span>
-        NextZen Tech
+<body class="bg-white text-slate-900 antialiased">
+  <div class="sticky top-0 z-50 bg-[#071A52]/95 backdrop-blur-md shadow-md">
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="relative z-40 bg-slate-950/90 text-slate-300 text-[11px] border-b border-white/10">
+      <div
+        class="max-w-[1720px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 h-9 flex items-center justify-between gap-3 overflow-x-auto whitespace-nowrap">
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="inline-flex items-center gap-2 text-emerald-400 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            BTRC-Approved IPTSP &amp; Cloud PBX
+          </span>
+          <span
+            class="hidden md:inline-flex items-center gap-1.5 text-cyan-300 font-bold bg-cyan-950/80 border border-cyan-800/60 px-2.5 py-0.5 rounded-full text-[11px] hover:-translate-y-0.5 transition">
+            ⚡ 0.45 TK/min Flat Rate
+          </span>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="tel:09644217200"
+            class="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-bold transition">📞 Hotline:
+            09644217200</a>
+          <span class="hidden md:inline text-slate-700">|</span>
+          <a href="mailto:support@nextzen-tech.com"
+            class="hidden md:inline text-slate-300 hover:text-white transition">✉️ support@nextzen-tech.com</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <nav
+      class="max-w-[1720px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between relative z-20 border-b border-white/10">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo.png" alt="NextZen Tech" class="w-9 h-9 object-contain drop-shadow" />
+        <span class="text-xl font-extrabold tracking-tight text-white">NextZen<span
+            class="text-cyan-400">Tech</span></span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-600">
-        <a href="index.html" class="hover:text-sky-600">Home</a>
-        <a href="package.html" class="hover:text-sky-600">Pricing</a>
-        <a href="order.html" class="hover:text-sky-600">Order Now</a>
-        <a href="track-order.html" class="text-sky-600">Track Order</a>
-      </nav>
-      <a href="tel:09644217200" class="px-4 py-2 rounded-full bg-[#071A52] text-white text-xs font-bold">📞
-        09644217200</a>
+
+      <div class="hidden xl:flex items-center gap-6 text-sm font-semibold text-blue-100">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="package.html" class="hover:text-white transition">Package</a>
+        <a href="solutions.html" class="hover:text-white transition">Solutions</a>
+        <a href="services.html" class="hover:text-white transition">Services</a>
+
+        <div class="nav-dropdown">
+          <button class="hover:text-white transition inline-flex items-center gap-1 py-2">Tools <span
+              class="text-xs opacity-75">▾</span></button>
+          <div class="dropdown-menu">
+            <a href="payment.html" class="dropdown-item">Recharge Guide</a>
+            <a href="softphone-download.html" class="dropdown-item">Softphone Download</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button class="hover:text-white transition inline-flex items-center gap-1 py-2">Resources <span
+              class="text-xs opacity-75">▾</span></button>
+          <div class="dropdown-menu">
+            <a href="kyc-guidelines.html" class="dropdown-item">KYC Guidelines</a>
+            <a href="faq.html" class="dropdown-item">FAQ &amp; Help Desk</a>
+            <a href="guide-tutorial.html" class="dropdown-item">Guide &amp; Tutorial</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button class="hover:text-white transition inline-flex items-center gap-1 py-2">Company <span
+              class="text-xs opacity-75">▾</span></button>
+          <div class="dropdown-menu">
+            <a href="about.html" class="dropdown-item">About</a>
+            <a href="contact.html" class="dropdown-item">Contact</a>
+            <a href="clients.html" class="dropdown-item">Our Clients &amp; Reviews</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="book-demo.html"
+          class="hidden sm:inline-flex items-center px-5 py-2 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition">
+          Book a Demo
+        </a>
+        <a href="order.html"
+          class="hidden sm:inline-flex items-center px-5 py-2 rounded-full border border-sky-400/50 bg-sky-500/20 hover:bg-sky-500/35 text-cyan-200 text-sm font-bold transition">
+          Order Now
+        </a>
+        <a href="free-trial.html"
+          class="hidden sm:inline-flex items-center px-5 py-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 text-sm font-extrabold shadow-lg hover:opacity-95 transition">
+          Free Trial →
+        </a>
+        <button id="mobileMenuBtn" aria-label="Open Menu"
+          class="xl:hidden w-10 h-10 rounded-xl border border-white/25 flex items-center justify-center text-xl">☰</button>
+      </div>
+    </nav>
+  </div>
+  <header class="hero-gradient relative text-white py-14 text-center">
+    <div class="max-w-3xl mx-auto px-4 space-y-3 relative z-10">
+      <span
+        class="inline-block px-4 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-sky-100 text-xs font-semibold">Instant
+        Order</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold">Track Order &amp; Invoice Status</h1>
+      <p class="text-blue-100 text-sm sm:text-base">Complete your order below. Need help? Call <strong
+          class="text-amber-300">09644217200</strong>.</p>
     </div>
   </header>
-
-  <!-- Main -->
-  <main class="flex-1 py-10 sm:py-14 px-4 sm:px-8">
+<main class="flex-1 py-10 sm:py-14 px-4 sm:px-8">
     <div class="max-w-3xl mx-auto space-y-6">
       <div class="text-center space-y-2">
         <span
@@ -155,13 +233,7 @@
       </div>
     </div>
   </main>
-
-  <footer class="py-6 text-center text-xs text-slate-500 border-t border-blue-100 bg-white">
-    © 2026 NextZen Tech • BTRC-Approved IPTSP &amp; Cloud PBX • <a href="order.html"
-      class="text-sky-600 font-bold">Order Now</a>
-  </footer>
-
-  <script>
+<script>
     const DEMO_ORDERS = {
       'NZT-DEC-1001': { orderId: 'NZT-DEC-1001', date: '01 Dec 2026', contactName: 'Tanvir Hasan', company: 'Apex Solutions BD', mobile: '01711223344', email: 'tanvir@apexbd.com', address: 'Banani, Dhaka', plan: 'Business', cycle: 'Monthly', addonsCost: '৳200', total: '৳1,000', extQty: 1, chQty: 0, stQty: 0, payMethod: 'bKash (Personal)', sender: '01711223344', trx: 'BHG78X92KL', status: 'kyc_review' },
       'NZT-DEC-1002': { orderId: 'NZT-DEC-1002', date: '29 Nov 2026', contactName: 'Nusrat Jahan', company: 'Metro Care Ltd', mobile: '01811223344', email: 'nusrat@metrocare.com', address: 'Gulshan-2, Dhaka', plan: 'Enterprise', cycle: 'Yearly (2 Months Free)', addonsCost: '৳0', total: '৳10,000', extQty: 0, chQty: 0, stQty: 0, payMethod: 'Bank Transfer', sender: '01811223344', trx: 'NPSB99281', status: 'active' },
@@ -210,6 +282,7 @@
         } catch (err) {}
       }
 
+      if (!order) { order = saved[id]; }
       if (!order || (order.mobile.toLowerCase() !== contact && order.email.toLowerCase() !== contact)) {
         failedAttempts++;
         if (failedAttempts >= 5) { lockedUntil = Date.now() + 30000; failedAttempts = 0; }
@@ -243,15 +316,16 @@
       const activeCls = 'p-3.5 rounded-2xl border border-sky-300 bg-sky-50 text-sky-900 ring-2 ring-sky-200';
       const waitCls = 'p-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-400';
 
-      if (o.status === 'pending_payment') {
+      const st = String(o.status || '').toLowerCase();
+      if (st.includes('pending')) {
         badge.textContent = 'Pending Payment / Awaiting Verification';
         badge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800';
         s1.className = activeCls; s2.className = waitCls; s3.className = waitCls;
-      } else if (o.status === 'kyc_review') {
+      } else if (st.includes('kyc') || st.includes('verified')) {
         badge.textContent = 'KYC / Document Review';
         badge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800';
         s1.className = doneCls; s2.className = activeCls; s3.className = waitCls;
-      } else if (o.status === 'active') {
+      } else if (st.includes('active') || st.includes('approved')) {
         badge.textContent = 'Approved / Active';
         badge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
         s1.className = doneCls; s2.className = doneCls; s3.className = doneCls;
@@ -296,6 +370,118 @@
 
     const qId = new URLSearchParams(window.location.search).get('id');
     if (qId) document.getElementById('trackId').value = qId;
+  </script>
+<footer class="bg-[#071A52] text-blue-100 border-t border-white/10">
+    <div class="max-w-[1720px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <img src="assets/logo.png" alt="NextZen Tech" class="w-9 h-9 object-contain drop-shadow" />
+            <div class="leading-none">
+              <span class="text-2xl font-extrabold tracking-tight text-white">NextZen<span
+                  class="text-cyan-400">Tech</span></span>
+              <span class="block text-[10px] font-bold tracking-widest uppercase text-blue-200 mt-0.5">CLOUD PBX &amp;
+                IPTSP BD</span>
+            </div>
+          </a>
+          <p class="text-xs sm:text-sm text-blue-200 leading-relaxed max-w-sm">
+            NextZen Tech Cloud PBX makes business voice communication reliable, intelligent, and cost-effective with
+            5-Layer IVR, call recording, and 09639 IP numbers for companies across Bangladesh.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-sky-500 text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-sky-500 text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/8801713252626" target="_blank" rel="noopener" aria-label="WhatsApp"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-emerald-500 text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M12.04 2a9.93 9.93 0 0 0-8.46 15.16L2 22l5-1.31A9.93 9.93 0 1 0 12.04 2m5.81 14.08c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 pt-2">
+          <div class="space-y-3">
+            <h4 class="text-white font-bold text-sm">Product</h4>
+            <ul class="space-y-2.5 text-xs text-blue-200">
+              <li><a href="package.html" class="hover:text-cyan-300">Cloud PBX Packages</a></li>
+              <li><a href="services.html" class="hover:text-cyan-300">Telecom Audits &amp; BPO</a></li>
+              <li><a href="softphone-download.html" class="hover:text-cyan-300">Softphone Desktop &amp; App</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h4 class="text-white font-bold text-sm">Solutions</h4>
+            <ul class="space-y-2.5 text-xs text-blue-200">
+              <li><a href="services.html" class="hover:text-cyan-300">Hosted Cloud PBX</a></li>
+              <li><a href="services.html" class="hover:text-cyan-300">09639 SIP Trunking</a></li>
+              <li><a href="services.html" class="hover:text-cyan-300">5-Layer Smart IVR</a></li>
+              <li><a href="services.html" class="hover:text-cyan-300">Call Queues &amp; Recording</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h4 class="text-white font-bold text-sm">Company</h4>
+            <ul class="space-y-2.5 text-xs text-blue-200">
+              <li><a href="about.html" class="hover:text-cyan-300">About NextZen</a></li>
+              <li><a href="clients.html" class="hover:text-cyan-300">Our Clients &amp; Reviews</a></li>
+              <li><a href="contact.html" class="hover:text-cyan-300">Contact Us &amp; Office</a></li>
+              <li><a href="book-demo.html" class="hover:text-cyan-300">Book a Live Demo</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h4 class="text-white font-bold text-sm">Resources</h4>
+            <ul class="space-y-2.5 text-xs text-blue-200">
+              <li><a href="faq.html" class="hover:text-cyan-300">IP PBX FAQ</a></li>
+              <li><a href="free-trial.html" class="hover:text-cyan-300">10-Day Free Trial</a></li>
+              <li><a href="tel:09644217200" class="text-amber-400 font-bold">📞 09644217200</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div
+        class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200">
+        <span>Copyright &copy; 2026 NextZen Tech, Inc. All Rights Reserved.</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="terms-of-service.html" class="px-2 py-1 hover:text-[#0284C7] transition">Terms of Service</a>
+          <span class="text-white/20">|</span>
+          <a href="privacy-policy.html" class="px-2 py-1 hover:text-[#0284C7] transition">Privacy Policy</a>
+          <span class="text-white/20">|</span>
+          <a href="refund-policy.html" class="px-2 py-1 hover:text-[#0284C7] transition">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan');
+    if (plan) {
+      const sel = document.getElementById('planSelect');
+      if (sel) sel.value = plan;
+    }
+    function submitOrder(e) {
+      e.preventDefault();
+      document.getElementById('orderMsg').classList.remove('hidden');
+      e.target.reset();
+    }
   </script>
   <!-- Floating WhatsApp, Call & Scroll-to-Top -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-2.5">
