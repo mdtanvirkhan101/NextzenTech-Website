@@ -184,7 +184,7 @@
       document.getElementById('trackContact').value = contact;
     }
 
-    function checkOrderStatus(e) {
+    async function checkOrderStatus(e) {
       e.preventDefault();
       const errEl = document.getElementById('trackError');
       const resEl = document.getElementById('trackResult');
@@ -201,7 +201,14 @@
       const contact = document.getElementById('trackContact').value.trim().toLowerCase();
       const saved = JSON.parse(localStorage.getItem('nextzen_orders') || '{}');
       const allOrders = { ...DEMO_ORDERS, ...saved };
-      const order = allOrders[id];
+      let order = allOrders[id];
+      if (!order) {
+        try {
+          const r = await fetch('=' + encodeURIComponent(id) + '&contact=' + encodeURIComponent(contact));
+          const data = await r.json();
+          if (data.found && data.order) order = data.order;
+        } catch (err) {}
+      }
 
       if (!order || (order.mobile.toLowerCase() !== contact && order.email.toLowerCase() !== contact)) {
         failedAttempts++;

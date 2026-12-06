@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
@@ -479,7 +479,7 @@
           let failedAttempts = 0, lockedUntil = 0, currentOrder = null;
           function maskPhone(p) { return p && p.length >= 7 ? p.slice(0, 3) + '****' + p.slice(-4) : '****'; }
           function fillDemo(id, contact) { document.getElementById('trackId').value = id; document.getElementById('trackContact').value = contact; }
-          function checkOrderStatus(e) {
+          async function checkOrderStatus(e) {
             e.preventDefault();
             const errEl = document.getElementById('trackError'), resEl = document.getElementById('trackResult');
             errEl.classList.add('hidden');
@@ -487,7 +487,14 @@
             const id = document.getElementById('trackId').value.trim().toUpperCase();
             const contact = document.getElementById('trackContact').value.trim().toLowerCase();
             const allOrders = { ...DEMO_ORDERS, ...JSON.parse(localStorage.getItem('nextzen_orders') || '{}') };
-            const order = allOrders[id];
+            let order = allOrders[id];
+            if (!order) {
+              try {
+                const r = await fetch('=' + encodeURIComponent(id) + '&contact=' + encodeURIComponent(contact));
+                const data = await r.json();
+                if (data.found && data.order) order = data.order;
+              } catch (err) {}
+            }
             if (!order || (order.mobile.toLowerCase() !== contact && order.email.toLowerCase() !== contact)) {
               failedAttempts++; if (failedAttempts >= 5) { lockedUntil = Date.now() + 30000; failedAttempts = 0; }
               resEl.classList.add('hidden'); errEl.textContent = 'Sorry! Order ID or mobile/email did not match.'; errEl.classList.remove('hidden'); return;
@@ -634,6 +641,7 @@
         const savedOrders = JSON.parse(localStorage.getItem('nextzen_orders') || '{}');
         savedOrders[orderId] = { ...lastOrderData, status: 'pending_payment' };
         localStorage.setItem('nextzen_orders', JSON.stringify(savedOrders));
+        fetch('https://script.google.com/macros/s/AKfycbyINLrHw6Kpm9tCp6cRmrhhOd_zmf3e5seTJxFOBpfOXpaDyr6PPwN97ofrhly-KY46/exec', { method: 'POST', mode: 'no-cors', body: JSON.stringify({ ...lastOrderData, status: 'pending_payment' }) }).catch(()=>{});
 
         document.getElementById('confOrderId').textContent = orderId;
         document.getElementById('trackOrderLink').href = 'track-order.html?id=' + encodeURIComponent(orderId);
