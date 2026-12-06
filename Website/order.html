@@ -581,9 +581,18 @@
           list.appendChild(tag);
         });
       }
+      function fileToB64(file) {
+        return new Promise(res => {
+          if (!file) return res(null);
+          const r = new FileReader();
+          r.onload = () => res({ name: file.name, type: file.type || 'application/octet-stream', data: r.result.split(',')[1] });
+          r.onerror = () => res(null);
+          r.readAsDataURL(file);
+        });
+      }
       let lastOrderData = null;
 
-      function placeFullOrder(e) {
+      async function placeFullOrder(e) {
         e.preventDefault();
         const trx = document.getElementById('trxId').value.trim();
         const sender = document.getElementById('senderNum').value.trim();
@@ -642,7 +651,10 @@
         const savedOrders = JSON.parse(localStorage.getItem('nextzen_orders') || '{}');
         savedOrders[orderId] = { ...lastOrderData, status: 'pending_payment' };
         localStorage.setItem('nextzen_orders', JSON.stringify(savedOrders));
-        fetch('https://script.google.com/macros/s/AKfycbynVVCFwj_R2qnm9xcjKRMAu9BY72oef41E0US6byZejxibUzQKv0vKehiU_Dz_Liqa/exec', { method: 'POST', mode: 'no-cors', body: JSON.stringify({ ...lastOrderData, status: 'pending_payment' }) }).catch(()=>{});
+        const kycFiles = await Promise.all(Array.from(document.getElementById('kycDocs')?.files || []).map(fileToB64));
+        const payShotInput = document.querySelector('#fullOrderForm input[type="file"]:not(#kycDocs)');
+        const payScreenshot = await fileToB64(payShotInput?.files?.[0]);
+        fetch('https://script.google.com/macros/s/AKfycbynVVCFwj_R2qnm9xcjKRMAu9BY72oef41E0US6byZejxibUzQKv0vKehiU_Dz_Liqa/exec', { method: 'POST', mode: 'no-cors', body: JSON.stringify({ ...lastOrderData, status: 'Pending Verification', kycFiles, payScreenshot }) }).catch(()=>{});
 
         document.getElementById('confOrderId').textContent = orderId;
         document.getElementById('trackOrderLink').href = 'track-order.html?id=' + encodeURIComponent(orderId);
